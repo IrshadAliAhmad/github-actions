@@ -5,11 +5,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: get repo code
-        uses: actions/cheackout@v4
+    - name: get repo code
+      uses: actions/cheackout@v4
 
-      - name: validat html file
-        run: test -f index.html
+    - name: validate html file
+      run: test -f index.html
 
-      - name: validate js file
-        run: test -f main.js
+    - name: validate js file
+      run: test -f main.js
