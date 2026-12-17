@@ -6,10 +6,8 @@ jobs:
 
     steps:
     - name: get repo code
-      uses: actions/cheackout@v4
-
+      uses: actions/checkout@v4
     - name: validate html file
       run: test -f index.html
-
     - name: validate js file
       run: test -f main.js
