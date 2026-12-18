@@ -14,8 +14,4 @@ jobs:
       # - name: validate js file
       #   run: test -f main.js
 
-      - name: Check repository files
-        run: |
-          pwd
-          ls -la
-          find . -name "main.js"
+      
