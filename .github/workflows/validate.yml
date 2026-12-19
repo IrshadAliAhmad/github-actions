@@ -6,9 +6,9 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
-      
+
     - name: validate html file
       run: test -f index.html
 
     - name: validate js file
-      run: test -f script.js
+      run: test -f script.jk
