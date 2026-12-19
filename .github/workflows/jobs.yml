@@ -23,6 +23,7 @@ jobs:
   check-js-code:
     needs: [validate-html, validate-js]
     runs-on: ubuntu-latest
+    
     steps:
     - name: Checkout Reposetory
       uses: actions/checkout@v4
