@@ -4,6 +4,9 @@ jobs:
   validate-files:
     runs-on: Ubuntu-latest
     steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
     - name: validate html file
       run: test -f index.html
 
