@@ -1,13 +1,11 @@
 name: Validate Files
-on:
-  push:
-
+on: push
 jobs:
-  validate-jobs:
-    runs-on: ubuntu-latest
+  validate-files:
+    runs-on: Ubuntu-latest
     steps:
-      - name: validate html file
-        run: test -f index.html
+    - name: validate html file
+      run: test -f index.html
 
-      - name: validate js file
-        run: test -f script.js
+    - name: validate js file
+      run: test -f script.js
