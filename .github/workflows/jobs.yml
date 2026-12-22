@@ -39,10 +39,13 @@ jobs:
     - name: Checkout Reposetory
       uses: actions/checkout@v4
 
-    - name: Install HTML Validator
-      run: npm install --global html-validate
+    # - name: Install HTML Validator
+    #   run: npm install --global html-validate
+
+    # - name: Check HTML Code
+    #   run: html-validate index.html
 
     - name: Check HTML Code
-      run: html-validate index.html
+      run: npx htmlhint index.html
 
    
