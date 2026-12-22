@@ -31,18 +31,15 @@ jobs:
     - name: validate js code
       run: node --check script.js
 
+  check-html-code:
+    needs: [validate-html, validate-js, check-js-code]
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Reposetory
+      uses: actions/checkout@v4
+
     - name: Check HTML Code
       run: npx htmlhint index.html
-
-  # check-html-code:
-  #   needs: [validate-html, validate-js, check-js-code]
-  #   runs-on: ubuntu-latest
-
-  #   steps:
-  #   - name: Checkout Reposetory
-  #     uses: actions/checkout@v4
-
-  #   - name: Check HTML Code
-  #     run: npx htmlhint index.html
 
    
