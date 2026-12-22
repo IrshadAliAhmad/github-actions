@@ -32,4 +32,4 @@ jobs:
       run: node --check script.js
 
     - name: validate html code
-      run: tidy -e index.html
+      run: node --check index.html
