@@ -1,49 +1,45 @@
-name: Jobs Tests
-on: 
-  workflow_run:
-    workflows: ["Validate Files"]
-    types:
-      - completed
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  # pull_request:
+    # branches: [main]
+
 jobs:
   validate-html:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout Reposetory
-      uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Validate HTML file
-      run: test -f index.html
+      - name: Validate HTML file
+        run: test -f index.html
 
   validate-js:
-    needs: [validate-html]
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout Reposetory
-      uses: actions/checkout@v4
-    
-    - name: validate js file
-      run: test -f script.js
+      - uses: actions/checkout@v4
 
-  check-js-code:
+      - name: Validate JS file
+        run: test -f script.js
+
+  check-code:
     needs: [validate-html, validate-js]
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Reposetory
-      uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: validate js code
-      run: node --check script.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
 
-  check-html-code:
-    needs: [validate-html, validate-js, check-js-code]
-    runs-on: ubuntu-latest
+      - name: Install Dependencies
+        run: npm ci
 
-    steps:
-    - name: Checkout Reposetory
-      uses: actions/checkout@v4
+      - name: Check JavaScript
+        run: node --check script.js
 
-    - name: Check HTML Code
-      run: npx htmlhint index.html
-
-   
+      - name: Check HTML
+        run: npx --no-install htmlhint index.html
